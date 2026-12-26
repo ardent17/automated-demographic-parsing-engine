@@ -47,9 +47,12 @@ npx wrangler secret put DEFAULT_EVAL_MODEL
 # Deploy to Cloudflare edge
 npx wrangler deploy
 ```
+## Known Limits / Next Steps
+- Add caller auth and route-level rate limiting ahead of public exposure, and parse local dev origins with `new URL()` behind an explicit dev flag instead of `startsWith`.
+- Reject array payloads and cap serialized `demographics` size before calling upstream.
+- Validate output schema fields, add fetch timeouts, remove the key-length debug log, and return generic `502` errors instead of raw upstream text.
 
 ## Related
 
-- [ardent17.github.io](https://ardent17.github.io) — Portfolio frontend & live tool
 - [llm-safety-eval-worker](https://github.com/ardent17/llm-safety-eval-worker) — Companion
   edge worker for adversarial safety telemetry
